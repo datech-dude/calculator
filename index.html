@@ -1,0 +1,105 @@
+<html>
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+<script type="text/javascript">
+   let currentInput = '';
+let currentOperation = '';
+let previousInput = '';
+
+function appendNumber(number) {
+  console.log('hi');
+    currentInput += number;
+  console.log(currentInput);
+    document.getElementById('display').value = `${previousInput} ${currentOperation} ${currentInput}`;
+}
+
+function appendOperation(operation) {
+    if (currentInput === '') return;
+    if (previousInput !== '') {
+        calculate(); 
+    }
+    currentOperation = operation;
+    previousInput = currentInput;
+    currentInput = '';
+    document.getElementById('display').value = `${previousInput} ${currentOperation}`;
+}
+
+function calculate() {
+    if (previousInput === '' || currentInput === '') return;
+    let result;
+    let prev = parseFloat(previousInput);
+    let current = parseFloat(currentInput);
+
+    switch (currentOperation) {
+        case '+':
+            result = prev + current;
+            break;
+        case '-':
+            result = prev - current;
+            break;
+        case '*':
+            result = prev * current;
+            break;
+        case '/':
+            if (current === 0) {
+                alert("Cannot divide by zero");
+                return;
+            }
+            result = prev / current;
+            break;
+        default:
+            return;
+    }
+
+    currentInput = result.toString();
+    currentOperation = '';
+    previousInput = '';
+    document.getElementById('display').value = currentInput;
+}
+
+function clearDisplay() {
+    currentInput = '';
+    previousInput = '';
+    currentOperation = '';
+    document.getElementById('display').value = '';
+}
+</script>
+</head>
+  <body>
+    <section class="hero is-fullheight">
+
+<div class="hero-body">
+    <div class="container has-text-centered">
+      <input class="title has-text-dark has-text-centered" id="display"/>
+      <div class="container">
+      <div class="buttons">
+        <div class="column button is-white" onclick="appendNumber('1')">1</div>
+        <div class="column button is-white" onclick="appendNumber('2')">2</div>
+        <div class="column button is-white" onclick="appendNumber('3')">3</div>
+        <div class="column button is-success" onclick="appendOperation('+')">+</div>
+      </div>
+        <div class="buttons">
+        <div class="column button is-white" onclick="appendNumber('4')">4</div>
+        <div class="column button is-white" onclick="appendNumber('5')">5</div>
+        <div class="column button is-white" onclick="appendNumber('6')">6</div>
+        <div class="column button is-success" onclick="appendOperation('-')">-</div>
+      </div>
+      <div class="buttons">
+        <div class="column button is-white" onclick="appendNumber('7')">7</div>
+        <div class="column button is-white" onclick="appendNumber('8')">8</div>
+        <div class="column button is-white" onclick="appendNumber('9')">9</div>
+        <div class="column button is-success" onclick="appendOperation('*')">x</div>
+      </div>
+      <div class="buttons">
+        <div class="column button is-white" onclick="appendNumber('0')">0</div>
+        <div class="column button is-success" onclick="appendOperation('/')">/</div>
+        <div class="column button is-danger" onclick="clearDisplay()">C</div>
+        <div class="column button is-warning" onclick="calculate()">=</div>
+      </div>
+      </div>
+      </div>
+    </div>
+</div>
+</section>
+  </body>
+</html>
